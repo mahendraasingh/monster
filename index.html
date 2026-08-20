@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONSTER ENERGY — UNLEASH THE BEAST</title>
+<meta name="description" content="A cinematic Monster Energy product experience. Dark, electric, alive. Scroll to unleash.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='27' font-size='26' fill='%23a3ff12' font-family='Arial Black,Arial'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+</div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <span class="loader-word dsp" id="loaderWord">MONSTER<b>_</b></span>
+  <span class="loader-bar"><i id="loaderBar"></i></span>
+</div>
+
+<header id="nav" aria-label="Main navigation">
+  <a class="nav-brand" href="#hero" data-cursor="link">MONSTER</a>
+  <nav class="nav-links">
+    <a href="#products" data-nav="products" data-cursor="link">PRODUCTS</a>
+    <a href="#energy" data-nav="energy" data-cursor="link">ENERGY</a>
+    <a href="#flavours" data-nav="flavours" data-cursor="link">FLAVOURS</a>
+    <a href="#world" data-nav="world" data-cursor="link">WORLD</a>
+  </nav>
+  <a class="nav-cta" href="#flavours" data-cursor="link">FIND A CAN</a>
+</header>
+
+<main>
+
+  <!-- 01 — HERO -->
+  <section id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-rays" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="hero-can" id="heroCan">
+      <div class="hero-inner" id="heroInner">
+        <img src="assets/can-hero.png" alt="Monster Energy original green can" width="1008" height="1400" fetchpriority="high">
+        <span class="hero-scan" id="heroScan" aria-hidden="true"></span>
+      </div>
+      <span class="can-shadow" aria-hidden="true"></span>
+    </div>
+
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot"></span>MONSTER ENERGY — SINCE 2002</p>
+      <h1 class="hero-title dsp">
+        <span class="split">UNLEASH</span><br>
+        <span class="split acc">THE BEAST</span>
+      </h1>
+      <p class="hero-sub">The one that started it all. Black steel, neon claw, zero apologies. Built for everyone who refuses to idle.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid mag" href="#products" data-cursor="btn"><span>ENTER THE RANGE</span></a>
+        <a class="btn mag" href="#energy" data-cursor="btn"><span>WHAT'S INSIDE</span></a>
+      </div>
+    </div>
+
+    <div class="hero-hud" aria-hidden="true">
+      <span class="hud-chip">16 FL OZ</span>
+      <span class="hud-chip">ENERGY BLEND</span>
+      <span class="hud-chip">NO RESETS</span>
+    </div>
+
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+      <span class="cue-line"><i></i></span>
+      <span class="cue-text">SCROLL TO UNLEASH</span>
+    </div>
+  </section>
+
+  <!-- 02 — MANIFESTO -->
+  <section id="manifesto">
+    <div class="mani">
+      <p class="kicker kicker-center"><span class="dot"></span>MANIFESTO</p>
+      <h2 class="mani-title dsp" id="maniTitle">
+        <span class="mani-line"><span class="m-w">WE DON'T FOLLOW</span></span>
+        <span class="mani-line"><span class="m-w">THE CROWD.</span></span>
+        <span class="mani-line dim"><span class="m-w">WE RUN THROUGH IT.</span></span>
+      </h2>
+      <p class="mani-sub fade-up">Born on the track, the trail and the night shift. Monster fuels riders, gamers, builders and burnouts-by-choice — energy that doesn't ask permission.</p>
+    </div>
+    <div class="big-mark" id="bigMark" aria-hidden="true">M</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="mq1">
+      <span>UNLEASH THE BEAST <b>—</b> MONSTER ENERGY <b>—</b> RUN WILD <b>—</b> NO RESETS <b>—</b>&nbsp;</span>
+      <span>UNLEASH THE BEAST <b>—</b> MONSTER ENERGY <b>—</b> RUN WILD <b>—</b> NO RESETS <b>—</b>&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- 03 — PRODUCT SHOWCASE (pinned cinematic scroller) -->
+  <section id="products">
+    <header class="sec-head">
+      <span class="sec-k"><span class="tick"></span>01 / THE RANGE</span>
+      <h2 class="dsp hd reveal-line">CHOOSE YOUR<br><em>WEAPON</em></h2>
+      <p class="sec-p">Six cans. Six moods. Keep scrolling — the lineup rotates itself and every can earns its moment.</p>
+    </header>
+
+    <div id="showcase" role="region" aria-label="Product showcase">
+      <div class="ma-amb active" id="maAmbA" aria-hidden="true"></div>
+      <div class="ma-amb" id="maAmbB" aria-hidden="true"></div>
+      <div class="ma-stage" id="maStage"><!-- slides injected --></div>
+
+      <div class="ma-right" aria-hidden="true">
+        <span class="ma-kick" id="maKick">CAN 01</span>
+        <h3 class="ma-name dsp" id="maName">ORIGINAL</h3>
+        <p class="ma-flav" id="maFlav">THE ONE THAT STARTED IT ALL</p>
+        <p class="ma-dsc" id="maDsc"></p>
+      </div>
+
+      <div class="ma-count" aria-hidden="true">
+        <b id="maIdx">01</b><i>/</i><span id="maMax">06</span>
+      </div>
+
+      <div class="ma-hud" aria-hidden="true">
+        <div class="ma-prog"><i id="maProg"></i></div>
+        <button class="ma-arrow" id="maPrev" data-cursor="btn" aria-label="Previous can">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg>
+        </button>
+        <button class="ma-arrow" id="maNext" data-cursor="btn" aria-label="Next can">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>
+        </button>
+      </div>
+
+      <div class="ma-dots" id="maDots"></div>
+    </div>
+  </section>
+
+  <!-- 04 — ANATOMY -->
+  <section id="details">
+    <div class="dt-grid">
+      <div class="dt-left">
+        <div class="dt-can" id="dtCan">
+          <img src="assets/can-original.png" alt="Monster Energy black can with green claw" width="359" height="798" loading="lazy">
+        </div>
+        <div class="dt-ring" aria-hidden="true"></div>
+      </div>
+      <div class="dt-right">
+        <span class="sec-k"><span class="tick"></span>02 / ANATOMY</span>
+        <h2 class="dsp hd reveal-line">THE CLAW,<br><em>DECODED</em></h2>
+        <ul class="dt-rows" id="dtRows">
+          <li class="dt-row">
+            <span class="dt-n">01</span>
+            <div><h3>THE CLAW</h3><p>Three strokes torn through matte black. A mark built to be spotted from the last row of the stadium.</p></div>
+          </li>
+          <li class="dt-row">
+            <span class="dt-n">02</span>
+            <div><h3>THE BLEND</h3><p>Taurine, caffeine and a B-vitamin stack, balanced the Monster way — the same green engine since day one.</p></div>
+          </li>
+          <li class="dt-row">
+            <span class="dt-n">03</span>
+            <div><h3>THE BITE</h3><p>Full-tilt carbonation. Sharp first sip, long finish. It doesn't sip — it lands.</p></div>
+          </li>
+          <li class="dt-row">
+            <span class="dt-n">04</span>
+            <div><h3>THE RITUAL</h3><p>Cracked loud, served ice cold. That's the ritual. Everything after is history.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — ENERGY LAB -->
+  <section id="energy">
+    <div class="orb" aria-hidden="true"></div>
+    <header class="sec-head center">
+      <span class="sec-k"><span class="tick"></span>03 / THE FORMULA</span>
+      <h2 class="dsp hd reveal-line">INSIDE THE<br><em>ENERGY</em></h2>
+    </header>
+    <ol class="lab-rows" id="labRows">
+      <li class="lab-row" style="--w:.86">
+        <span class="lab-i">01</span>
+        <span class="lab-word dsp">CAFFEINE</span>
+        <span class="lab-scan" aria-hidden="true"><i></i><em></em></span>
+        <span class="lab-tag">The ignition. Fast out of the blocks, steady on the throttle.</span>
+      </li>
+      <li class="lab-row" style="--w:.72">
+        <span class="lab-i">02</span>
+        <span class="lab-word dsp">TAURINE</span>
+        <span class="lab-scan" aria-hidden="true"><i></i><em></em></span>
+        <span class="lab-tag">The drive. The amino acid that made the black can famous.</span>
+      </li>
+      <li class="lab-row" style="--w:.64">
+        <span class="lab-i">03</span>
+        <span class="lab-word dsp">B-VITAMINS</span>
+        <span class="lab-scan" aria-hidden="true"><i></i><em></em></span>
+        <span class="lab-tag">The fuel line. B3, B6 and B12 ride along in every can.</span>
+      </li>
+      <li class="lab-row" style="--w:.58">
+        <span class="lab-i">04</span>
+        <span class="lab-word dsp">GINSENG</span>
+        <span class="lab-scan" aria-hidden="true"><i></i><em></em></span>
+        <span class="lab-tag">The edge. Old-world root, modern attitude.</span>
+      </li>
+      <li class="lab-row" style="--w:.92">
+        <span class="lab-i">05</span>
+        <span class="lab-word dsp">ATTITUDE</span>
+        <span class="lab-scan" aria-hidden="true"><i></i><em></em></span>
+        <span class="lab-tag">The secret ingredient. Not sold separately.</span>
+      </li>
+    </ol>
+    <p class="lab-note">* Levels shown are illustrative — not nutritional data. The can holds the facts.</p>
+  </section>
+
+  <!-- 06 — FLAVOUR LAB -->
+  <section id="flavours">
+    <header class="sec-head">
+      <span class="sec-k"><span class="tick"></span>04 / FLAVOUR LAB</span>
+      <h2 class="dsp hd reveal-line">PICK YOUR<br><em>POISON</em></h2>
+    </header>
+    <div class="mix">
+      <div class="mix-stage">
+        <div class="mix-amb" id="mixAmb" aria-hidden="true"></div>
+        <div class="mix-can" id="mixCanWrap">
+          <img id="mixCan" src="assets/can-original.png" alt="Selected Monster flavour" width="359" height="798" loading="lazy">
+        </div>
+        <div class="mix-name" id="mixName" aria-hidden="true">ORIGINAL</div>
+      </div>
+      <ol class="mix-list" id="mixList"><!-- injected --></ol>
+    </div>
+  </section>
+
+  <!-- 07 — MONSTER WORLD -->
+  <section id="world">
+    <div class="world-word" id="worldWord" aria-hidden="true">WILD</div>
+    <header class="sec-head center">
+      <span class="sec-k"><span class="tick"></span>05 / MONSTER WORLD</span>
+      <h2 class="dsp hd reveal-line">FIELDS. TRACKS.<br><em>FULL SEND.</em></h2>
+    </header>
+    <figure class="world-frame" id="worldFrame">
+      <img src="assets/collection.png" alt="The Monster can collection — black, white, gold and more" width="1500" height="918" loading="lazy">
+      <figcaption class="world-cap">THE FAMILY — SIX CANS, ONE CLAW</figcaption>
+    </figure>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="mq2">
+        <span>UNLEASH THE BEAST <b>—</b> MONSTER ENERGY <b>—</b> RUN WILD <b>—</b> NO RESETS <b>—</b>&nbsp;</span>
+        <span>UNLEASH THE BEAST <b>—</b> MONSTER ENERGY <b>—</b> RUN WILD <b>—</b> NO RESETS <b>—</b>&nbsp;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 — OUTRO -->
+  <section id="cta">
+    <div class="cta-bg" aria-hidden="true"><span class="cta-mark" id="ctaMark">M</span></div>
+    <p class="cta-k">ONE MORE SIP BEFORE THE NEXT RUN</p>
+    <h2 class="dsp cta-title" id="ctaTitle">FEEL THE<br>ENERGY.</h2>
+    <a class="btn btn-solid btn-xl mag" href="#products" data-cursor="btn"><span>RUN IT BACK</span></a>
+  </section>
+
+</main>
+
+<footer id="footer">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <span class="ft-logo">MONSTER</span>
+      <p>Unofficial concept experience — a design study inspired by modern product-campaign interactions. Not affiliated with Monster Energy Company. All product marks belong to their respective owners.</p>
+      <img class="ft-banner" src="assets/logo-banner.png" alt="" width="720" height="500" loading="lazy">
+    </div>
+    <div class="ft-col">
+      <span class="ft-k">EXPLORE</span>
+      <a href="#products" data-cursor="link">The Range</a>
+      <a href="#energy" data-cursor="link">The Formula</a>
+      <a href="#flavours" data-cursor="link">Flavour Lab</a>
+      <a href="#world" data-cursor="link">Monster World</a>
+    </div>
+    <div class="ft-col">
+      <span class="ft-k">HUNGRY?</span>
+      <a href="https://www.monsterenergy.com/" target="_blank" rel="noopener" data-cursor="link">monsterenergy.com</a>
+      <a href="https://www.instagram.com/monsterenergy/" target="_blank" rel="noopener" data-cursor="link">Instagram</a>
+      <a href="https://www.tiktok.com/@monsterenergy" target="_blank" rel="noopener" data-cursor="link">TikTok</a>
+      <a href="https://x.com/MonsterEnergy" target="_blank" rel="noopener" data-cursor="link">X</a>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2026 MONSTER ENERGY — CONCEPT EXPERIENCE</span>
+    <a href="#hero" data-cursor="link">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
